@@ -562,6 +562,22 @@ description: "Senior iOS engineer with 8+ years building Swift apps for Nike ME,
           <a class="read-link" href="https://github.com/open-telemetry/opentelemetry-swift/pull/1307" target="_blank" rel="noopener">View PR {% include icon.html name="arrow-up-right" %}</a>
         </div>
       </li>
+
+      <li class="oss-card" data-reveal>
+        <div>
+          <p class="oss-repo">open-telemetry/opentelemetry-swift · PR #1322</p>
+          <h3><a href="https://github.com/open-telemetry/opentelemetry-swift/pull/1322" target="_blank" rel="noopener">Preserve the W3C random trace flag</a></h3>
+          <p>
+            Every span context was built with only the sampled bit, so root spans never set the W3C
+            Trace Context Level 2 <code>random</code> flag and child spans dropped it from their parent.
+            Added <code>IdGenerator.generatesRandomTraceIds</code> plus 11 span-builder tests.
+          </p>
+        </div>
+        <div class="oss-side">
+          <span class="status status-upstream">Upstream</span>
+          <a class="read-link" href="https://github.com/open-telemetry/opentelemetry-swift/pull/1322" target="_blank" rel="noopener">View PR {% include icon.html name="arrow-up-right" %}</a>
+        </div>
+      </li>
     </ul>
 
     <p class="oss-note">
