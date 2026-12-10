@@ -26,7 +26,7 @@ description: "Senior iOS engineer with 8+ years building Swift apps for Nike ME,
 
       <div class="hero-actions">
         <a class="btn btn-primary" href="#contact">Get in touch</a>
-        <a class="btn btn-secondary" href="{{ '/resume.pdf' | relative_url }}?v=2026-11-28" target="_blank" rel="noopener">
+        <a class="btn btn-secondary" href="{{ '/resume.pdf' | relative_url }}?v=2026-12-10" target="_blank" rel="noopener">
           {% include icon.html name="doc" %}<span>Résumé (PDF)</span>
         </a>
         <a class="btn btn-tertiary" href="https://github.com/NayanBhut" target="_blank" rel="noopener">
@@ -504,6 +504,53 @@ description: "Senior iOS engineer with 8+ years building Swift apps for Nike ME,
 
       <li class="oss-card" data-reveal>
         <div>
+          <p class="oss-repo">mozilla-mobile/firefox-ios · PR #36797</p>
+          <h3><a href="https://github.com/mozilla-mobile/firefox-ios/pull/36797" target="_blank" rel="noopener">Fix the Preview button label contrast on iOS 26</a></h3>
+          <p>
+            iOS 26 renders the done-style bar button as a filled capsule, and the default white
+            label failed 4.5:1 contrast on light action tints. Now applies
+            <code>textInverted</code> for every theme, with a regression test.
+          </p>
+        </div>
+        <div class="oss-side">
+          <span class="status status-upstream">Upstream</span>
+          <a class="read-link" href="https://github.com/mozilla-mobile/firefox-ios/pull/36797" target="_blank" rel="noopener">View PR {% include icon.html name="arrow-up-right" %}</a>
+        </div>
+      </li>
+
+      <li class="oss-card" data-reveal>
+        <div>
+          <p class="oss-repo">open-telemetry/opentelemetry-swift · PR #1307</p>
+          <h3><a href="https://github.com/open-telemetry/opentelemetry-swift/pull/1307" target="_blank" rel="noopener">Record error.type for stable HTTP errors</a></h3>
+          <p>
+            4xx/5xx responses now set <code>error.type</code> to the string status code and drop the
+            redundant description, with old-semconv behaviour unchanged. Tests for 200, 404 and 500.
+          </p>
+        </div>
+        <div class="oss-side">
+          <span class="status status-upstream">Upstream</span>
+          <a class="read-link" href="https://github.com/open-telemetry/opentelemetry-swift/pull/1307" target="_blank" rel="noopener">View PR {% include icon.html name="arrow-up-right" %}</a>
+        </div>
+      </li>
+
+      <li class="oss-card" data-reveal>
+        <div>
+          <p class="oss-repo">open-telemetry/opentelemetry-swift · PR #1322</p>
+          <h3><a href="https://github.com/open-telemetry/opentelemetry-swift/pull/1322" target="_blank" rel="noopener">Preserve the W3C random trace flag</a></h3>
+          <p>
+            Every span context was built with only the sampled bit, so root spans never set the W3C
+            Trace Context Level 2 <code>random</code> flag and child spans dropped it from their parent.
+            Added <code>IdGenerator.generatesRandomTraceIds</code> plus 11 span-builder tests.
+          </p>
+        </div>
+        <div class="oss-side">
+          <span class="status status-upstream">Upstream</span>
+          <a class="read-link" href="https://github.com/open-telemetry/opentelemetry-swift/pull/1322" target="_blank" rel="noopener">View PR {% include icon.html name="arrow-up-right" %}</a>
+        </div>
+      </li>
+
+      <li class="oss-card" data-reveal>
+        <div>
           <p class="oss-repo">MervinPraison/PraisonAI · PR #6737</p>
           <h3><a href="https://github.com/MervinPraison/PraisonAI/pull/6737" target="_blank" rel="noopener">Route the ACP CLI handler through the wrapper bridge</a></h3>
           <p>
@@ -550,37 +597,6 @@ description: "Senior iOS engineer with 8+ years building Swift apps for Nike ME,
 
       <li class="oss-card" data-reveal>
         <div>
-          <p class="oss-repo">open-telemetry/opentelemetry-swift · PR #1307</p>
-          <h3><a href="https://github.com/open-telemetry/opentelemetry-swift/pull/1307" target="_blank" rel="noopener">Record error.type for stable HTTP errors</a></h3>
-          <p>
-            4xx/5xx responses now set <code>error.type</code> to the string status code and drop the
-            redundant description, with old-semconv behaviour unchanged. Tests for 200, 404 and 500.
-          </p>
-        </div>
-        <div class="oss-side">
-          <span class="status status-upstream">Upstream</span>
-          <a class="read-link" href="https://github.com/open-telemetry/opentelemetry-swift/pull/1307" target="_blank" rel="noopener">View PR {% include icon.html name="arrow-up-right" %}</a>
-        </div>
-      </li>
-
-      <li class="oss-card" data-reveal>
-        <div>
-          <p class="oss-repo">open-telemetry/opentelemetry-swift · PR #1322</p>
-          <h3><a href="https://github.com/open-telemetry/opentelemetry-swift/pull/1322" target="_blank" rel="noopener">Preserve the W3C random trace flag</a></h3>
-          <p>
-            Every span context was built with only the sampled bit, so root spans never set the W3C
-            Trace Context Level 2 <code>random</code> flag and child spans dropped it from their parent.
-            Added <code>IdGenerator.generatesRandomTraceIds</code> plus 11 span-builder tests.
-          </p>
-        </div>
-        <div class="oss-side">
-          <span class="status status-upstream">Upstream</span>
-          <a class="read-link" href="https://github.com/open-telemetry/opentelemetry-swift/pull/1322" target="_blank" rel="noopener">View PR {% include icon.html name="arrow-up-right" %}</a>
-        </div>
-      </li>
-
-      <li class="oss-card" data-reveal>
-        <div>
           <p class="oss-repo">i-am-bee/beeai-framework · PR #2058</p>
           <h3><a href="https://github.com/i-am-bee/beeai-framework/pull/2058" target="_blank" rel="noopener">Keep the conversation across A2A tasks</a></h3>
           <p>
@@ -592,6 +608,22 @@ description: "Senior iOS engineer with 8+ years building Swift apps for Nike ME,
         <div class="oss-side">
           <span class="status status-upstream">Upstream</span>
           <a class="read-link" href="https://github.com/i-am-bee/beeai-framework/pull/2058" target="_blank" rel="noopener">View PR {% include icon.html name="arrow-up-right" %}</a>
+        </div>
+      </li>
+
+      <li class="oss-card" data-reveal>
+        <div>
+          <p class="oss-repo">strands-agents/harness-sdk · PR #6881</p>
+          <h3><a href="https://github.com/strands-agents/harness-sdk/pull/6881" target="_blank" rel="noopener">Send function responses in their own user turn</a></h3>
+          <p>
+            Vertex AI rejects a user turn whose function responses are followed by text. The
+            Gemini adapter now splits such a turn in two — responses first, remaining parts in a
+            second user turn — with tests mirroring the Python SDK.
+          </p>
+        </div>
+        <div class="oss-side">
+          <span class="status status-upstream">Upstream</span>
+          <a class="read-link" href="https://github.com/strands-agents/harness-sdk/pull/6881" target="_blank" rel="noopener">View PR {% include icon.html name="arrow-up-right" %}</a>
         </div>
       </li>
     </ul>
@@ -643,7 +675,7 @@ description: "Senior iOS engineer with 8+ years building Swift apps for Nike ME,
           <span>{% include icon.html name="github" %} GitHub</span>
           <span class="arrow" aria-hidden="true">↗</span>
         </a>
-        <a class="contact-link" href="{{ '/resume.pdf' | relative_url }}?v=2026-11-28" target="_blank" rel="noopener">
+        <a class="contact-link" href="{{ '/resume.pdf' | relative_url }}?v=2026-12-10" target="_blank" rel="noopener">
           <span>{% include icon.html name="doc" %} Résumé (PDF)</span>
           <span class="arrow" aria-hidden="true">↗</span>
         </a>
