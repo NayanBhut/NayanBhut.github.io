@@ -551,6 +551,40 @@ description: "Senior iOS engineer with 8+ years building Swift apps for Nike ME,
 
       <li class="oss-card" data-reveal>
         <div>
+          <p class="oss-repo">open-telemetry/opentelemetry-swift · PR #1371</p>
+          <h3><a href="https://github.com/open-telemetry/opentelemetry-swift/pull/1371" target="_blank" rel="noopener">Re-export the common config module from exporter targets</a></h3>
+          <p>
+            Exporter initializers take <code>OtlpConfiguration</code>, but it lives in a shared
+            module that was not re-exported — importing an OTLP exporter product alone was not
+            enough to name it, so the documented sample did not compile. Each exporter target
+            now re-exports it, with regression tests.
+          </p>
+        </div>
+        <div class="oss-side">
+          <span class="status status-upstream">Upstream</span>
+          <a class="read-link" href="https://github.com/open-telemetry/opentelemetry-swift/pull/1371" target="_blank" rel="noopener">View PR {% include icon.html name="arrow-up-right" %}</a>
+        </div>
+      </li>
+
+      <li class="oss-card" data-reveal>
+        <div>
+          <p class="oss-repo">open-telemetry/opentelemetry-swift · PR #1372</p>
+          <h3><a href="https://github.com/open-telemetry/opentelemetry-swift/pull/1372" target="_blank" rel="noopener">Make trait stubs conform to the exporter protocols</a></h3>
+          <p>
+            Without its package trait, an exporter type was an unavailable stub that did not
+            conform to its protocol, so client code failed with a conformance error and the
+            helpful missing-trait message never appeared. Stubs now conform (calls return
+            failure; the types stay unavailable), verified with an external client compile.
+          </p>
+        </div>
+        <div class="oss-side">
+          <span class="status status-upstream">Upstream</span>
+          <a class="read-link" href="https://github.com/open-telemetry/opentelemetry-swift/pull/1372" target="_blank" rel="noopener">View PR {% include icon.html name="arrow-up-right" %}</a>
+        </div>
+      </li>
+
+      <li class="oss-card" data-reveal>
+        <div>
           <p class="oss-repo">nicklockwood/SwiftFormat · PR #2992</p>
           <h3><a href="https://github.com/nicklockwood/SwiftFormat/pull/2992" target="_blank" rel="noopener">Don't make parent-injected SwiftUI properties private</a></h3>
           <p>
