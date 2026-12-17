@@ -46,7 +46,7 @@ permalink: /work/nike-me/
 
 <h2>Technical decisions</h2>
 
-<h3>Modular MVVM, not one large view model</h3>
+<h3>Separate the catalogue, product detail and checkout</h3>
 <p>
   The catalogue, product detail and checkout were separated into modules with clear boundaries.
   On a six-person team that mattered more than architectural purity: checkout work could proceed
@@ -54,12 +54,12 @@ permalink: /work/nike-me/
   view model.
 </p>
 
-<h3>Measure the frame budget, then move work off it</h3>
+<h3>Profile and reduce main-thread work</h3>
 <p>
-  The crash rate and the scrolling problem were treated as one performance issue. Time Profiler
-  showed where main-thread time was going; the fix was to keep expensive work — decoding, image
-  preparation, derived state — out of the scroll path and update the UI with only what a frame
-  needed. The result was a steady <strong>60 FPS while scrolling 1K+ products</strong>.
+  I used Time Profiler in Instruments to find where decoding, image handling and view updates
+  competed for main-thread time. I kept decoding, image preparation and derived state out of
+  the scroll path so each frame had less work to do. The catalogue scrolled at a steady
+  <strong>60 FPS across 1K+ products</strong>.
 </p>
 
 <h3>Bilingual from the start</h3>
@@ -78,9 +78,4 @@ permalink: /work/nike-me/
   <li>Part of a three-app portfolio serving <strong>10K+ active users</strong>.</li>
 </ul>
 
-<div class="callout">
-  <p>
-    <strong>What I'd take from this:</strong> crash rates and jank are often the same bug wearing
-    two hats. Profiling before rewriting is what made the fix small enough to trust.
-  </p>
-</div>
+<p><a href="{{ page.link }}" target="_blank" rel="noopener">See Nike ME screenshots on the App Store</a></p>

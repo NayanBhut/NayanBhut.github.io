@@ -16,11 +16,12 @@ dependencies.
 ├── assets/
 │   ├── css/style.css           all styling, light + dark tokens
 │   ├── img/                    OG image, favicons, app icons
-│   └── js/site.js              theme, mobile menu, reveal, scroll spy, copy email
+│   └── js/site.js              theme, mobile menu, scroll spy, copy email
 ├── work/                       three case studies
-├── open-source/                four contribution write-ups
+├── projects/index.html         complete project catalogue
+├── open-source/                full contribution list and write-ups
 ├── blog/index.html             post index
-├── index.html                  home page (hero, about, experience, projects, OSS, contact)
+├── index.html                  home page with selected work and contributions
 ├── 404.html
 ├── resume.pdf                  linked as /resume.pdf?v=YYYY-MM-DD
 ├── robots.txt

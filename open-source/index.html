@@ -1,0 +1,273 @@
+---
+layout: default
+title: All contributions
+description: "Upstream pull requests and engineering write-ups from projects I maintain."
+---
+<section class="page-head">
+  <div class="wrap">
+    <a class="back-link" href="{{ '/#open-source' | relative_url }}"><span aria-hidden="true">←</span> Featured contributions</a>
+    <h1>All contributions</h1>
+    <p class="page-lede">{{ page.description }}</p>
+  </div>
+</section>
+
+<section class="page-body" aria-label="All contributions list">
+  <div class="wrap">
+    <ul class="oss-list">
+      <li class="oss-card">
+        <div>
+          <p class="oss-repo">mozilla-mobile/firefox-ios · PR #36797</p>
+          <h2><a href="https://github.com/mozilla-mobile/firefox-ios/pull/36797" target="_blank" rel="noopener">Fix the Preview button label contrast on iOS 26</a></h2>
+          <p>
+            iOS 26 renders the done-style bar button as a filled capsule, and the default white
+            label failed 4.5:1 contrast on light action tints. Now applies
+            <code>textInverted</code> for every theme, with a regression test.
+          </p>
+        </div>
+        <div class="oss-side">
+          <span class="status status-upstream">Upstream</span>
+          <a class="read-link" href="https://github.com/mozilla-mobile/firefox-ios/pull/36797" target="_blank" rel="noopener">View PR {% include icon.html name="arrow-up-right" %}</a>
+        </div>
+      </li>
+
+      <li class="oss-card">
+        <div>
+          <p class="oss-repo">nicklockwood/SwiftFormat · PR #2992</p>
+          <h2><a href="https://github.com/nicklockwood/SwiftFormat/pull/2992" target="_blank" rel="noopener">Don't make parent-injected SwiftUI properties private</a></h2>
+          <p>
+            The <code>privateSwiftUIDynamicProperties</code> rule made <code>@ObservedObject</code> private,
+            which also made the synthesized memberwise initializer private — so a parent view could no
+            longer construct the child. Added a preserve-list option (defaults to
+            <code>@Binding</code>, <code>@ObservedObject</code>) with tests.
+          </p>
+        </div>
+        <div class="oss-side">
+          <span class="status status-upstream">Upstream</span>
+          <a class="read-link" href="https://github.com/nicklockwood/SwiftFormat/pull/2992" target="_blank" rel="noopener">View PR {% include icon.html name="arrow-up-right" %}</a>
+        </div>
+      </li>
+
+      <li class="oss-card">
+        <div>
+          <p class="oss-repo">open-telemetry/opentelemetry-swift · PR #1322</p>
+          <h2><a href="https://github.com/open-telemetry/opentelemetry-swift/pull/1322" target="_blank" rel="noopener">Preserve the W3C random trace flag</a></h2>
+          <p>
+            Every span context was built with only the sampled bit, so root spans never set the W3C
+            Trace Context Level 2 <code>random</code> flag and child spans dropped it from their parent.
+            Added <code>IdGenerator.generatesRandomTraceIds</code> plus 11 span-builder tests.
+          </p>
+        </div>
+        <div class="oss-side">
+          <span class="status status-upstream">Upstream</span>
+          <a class="read-link" href="https://github.com/open-telemetry/opentelemetry-swift/pull/1322" target="_blank" rel="noopener">View PR {% include icon.html name="arrow-up-right" %}</a>
+        </div>
+      </li>
+
+      <li class="oss-card">
+        <div>
+          <p class="oss-repo">Shipyard Connect · PR #30</p>
+          <h2><a href="{{ '/open-source/keychain-team-persistence/' | relative_url }}">Stop Keychain prompts on every launch</a></h2>
+          <p>
+            macOS asked for Keychain access repeatedly and forgot the selected team. Fixed with a
+            name-only default team, a one-time migration that never re-asks after denial, and
+            per-team caches.
+          </p>
+        </div>
+        <div class="oss-side">
+          <span class="status status-oss">Merged</span>
+          <a class="read-link" href="{{ '/open-source/keychain-team-persistence/' | relative_url }}">Read write-up {% include icon.html name="arrow-right" %}</a>
+        </div>
+      </li>
+
+      <li class="oss-card">
+        <div>
+          <p class="oss-repo">Shipyard Connect · PR #31</p>
+          <h2><a href="{{ '/open-source/swift6-security-audit/' | relative_url }}">A strict-concurrency and security audit</a></h2>
+          <p>
+            21 files hardened: actor-isolated icon cache, explicit <code>@MainActor</code>
+            boundaries, SHA-256 JWT cache keys and five new CSR validation tests.
+          </p>
+        </div>
+        <div class="oss-side">
+          <span class="status status-oss">Merged</span>
+          <a class="read-link" href="{{ '/open-source/swift6-security-audit/' | relative_url }}">Read write-up {% include icon.html name="arrow-right" %}</a>
+        </div>
+      </li>
+
+      <li class="oss-card">
+        <div>
+          <p class="oss-repo">Shipyard Connect · PR #22</p>
+          <h2><a href="{{ '/open-source/pr-review-chunking/' | relative_url }}">Review every line of a 237k-character PR</a></h2>
+          <p>
+            The automated review silently truncated diffs at 200k characters. Replaced it with
+            file-boundary chunking, carry-over context and 325 lines of tests.
+          </p>
+        </div>
+        <div class="oss-side">
+          <span class="status status-oss">Merged</span>
+          <a class="read-link" href="{{ '/open-source/pr-review-chunking/' | relative_url }}">Read write-up {% include icon.html name="arrow-right" %}</a>
+        </div>
+      </li>
+
+      <li class="oss-card">
+        <div>
+          <p class="oss-repo">NayanBhut/Azure-PipeLine-Mobile · PR #12</p>
+          <h2><a href="{{ '/open-source/ci-runner-context/' | relative_url }}">Fix a CI workflow that could not start</a></h2>
+          <p>
+            <code>runner.temp</code> is not available in a job-level <code>env</code> block.
+            Switched to <code>github.workspace</code> and verified with actionlint plus the PR's
+            own CI run.
+          </p>
+        </div>
+        <div class="oss-side">
+          <span class="status status-oss">Merged</span>
+          <a class="read-link" href="{{ '/open-source/ci-runner-context/' | relative_url }}">Read write-up {% include icon.html name="arrow-right" %}</a>
+        </div>
+      </li>
+
+      <li class="oss-card">
+        <div>
+          <p class="oss-repo">open-telemetry/opentelemetry-swift · PR #1307</p>
+          <h2><a href="https://github.com/open-telemetry/opentelemetry-swift/pull/1307" target="_blank" rel="noopener">Record error.type for stable HTTP errors</a></h2>
+          <p>
+            4xx/5xx responses now set <code>error.type</code> to the string status code and drop the
+            redundant description, with old-semconv behaviour unchanged. Tests for 200, 404 and 500.
+          </p>
+        </div>
+        <div class="oss-side">
+          <span class="status status-upstream">Upstream</span>
+          <a class="read-link" href="https://github.com/open-telemetry/opentelemetry-swift/pull/1307" target="_blank" rel="noopener">View PR {% include icon.html name="arrow-up-right" %}</a>
+        </div>
+      </li>
+
+      <li class="oss-card">
+        <div>
+          <p class="oss-repo">open-telemetry/opentelemetry-swift · PR #1371</p>
+          <h2><a href="https://github.com/open-telemetry/opentelemetry-swift/pull/1371" target="_blank" rel="noopener">Re-export the common config module from exporter targets</a></h2>
+          <p>
+            Exporter initializers take <code>OtlpConfiguration</code>, but it lives in a shared
+            module that was not re-exported — importing an OTLP exporter product alone was not
+            enough to name it, so the documented sample did not compile. Each exporter target
+            now re-exports it, with regression tests.
+          </p>
+        </div>
+        <div class="oss-side">
+          <span class="status status-upstream">Upstream</span>
+          <a class="read-link" href="https://github.com/open-telemetry/opentelemetry-swift/pull/1371" target="_blank" rel="noopener">View PR {% include icon.html name="arrow-up-right" %}</a>
+        </div>
+      </li>
+
+      <li class="oss-card">
+        <div>
+          <p class="oss-repo">open-telemetry/opentelemetry-swift · PR #1372</p>
+          <h2><a href="https://github.com/open-telemetry/opentelemetry-swift/pull/1372" target="_blank" rel="noopener">Make trait stubs conform to the exporter protocols</a></h2>
+          <p>
+            Without its package trait, an exporter type was an unavailable stub that did not
+            conform to its protocol, so client code failed with a conformance error and the
+            helpful missing-trait message never appeared. Stubs now conform (calls return
+            failure; the types stay unavailable), verified with an external client compile.
+          </p>
+        </div>
+        <div class="oss-side">
+          <span class="status status-upstream">Upstream</span>
+          <a class="read-link" href="https://github.com/open-telemetry/opentelemetry-swift/pull/1372" target="_blank" rel="noopener">View PR {% include icon.html name="arrow-up-right" %}</a>
+        </div>
+      </li>
+
+      <li class="oss-card">
+        <div>
+          <p class="oss-repo">MervinPraison/PraisonAI · PR #6737</p>
+          <h2><a href="https://github.com/MervinPraison/PraisonAI/pull/6737" target="_blank" rel="noopener">Route the ACP CLI handler through the wrapper bridge</a></h2>
+          <p>
+            The ACP CLI imported a module that no longer exists after the code extraction. Re-routed
+            it to the single implementation in the bridge.
+          </p>
+        </div>
+        <div class="oss-side">
+          <span class="status status-upstream">Upstream</span>
+          <a class="read-link" href="https://github.com/MervinPraison/PraisonAI/pull/6737" target="_blank" rel="noopener">View PR {% include icon.html name="arrow-up-right" %}</a>
+        </div>
+      </li>
+
+      <li class="oss-card">
+        <div>
+          <p class="oss-repo">neuml/txtai · PR #1734</p>
+          <h2><a href="https://github.com/neuml/txtai/pull/1734" target="_blank" rel="noopener">Bound Cluster search limits below one</a></h2>
+          <p>
+            A <code>Cluster</code> sliced merged shard results with the raw request limit, so
+            <code>0</code> fell back to the default of 10 and negatives sliced from the end —
+            while a single index bounds the same request to 1–250. <code>Cluster.limit</code>
+            now applies the same bound, with tests.
+          </p>
+        </div>
+        <div class="oss-side">
+          <span class="status status-upstream">Upstream</span>
+          <a class="read-link" href="https://github.com/neuml/txtai/pull/1734" target="_blank" rel="noopener">View PR {% include icon.html name="arrow-up-right" %}</a>
+        </div>
+      </li>
+
+      <li class="oss-card">
+        <div>
+          <p class="oss-repo">neuml/txtai · PR #1692</p>
+          <h2><a href="https://github.com/neuml/txtai/pull/1692" target="_blank" rel="noopener">Search at least one block when nprobe is zero</a></h2>
+          <p>
+            A zero probe count silently scans no blocks. Clamped <code>nprobe</code> to one-or-more
+            so sparse vector search always returns results.
+          </p>
+        </div>
+        <div class="oss-side">
+          <span class="status status-upstream">Upstream</span>
+          <a class="read-link" href="https://github.com/neuml/txtai/pull/1692" target="_blank" rel="noopener">View PR {% include icon.html name="arrow-up-right" %}</a>
+        </div>
+      </li>
+
+      <li class="oss-card">
+        <div>
+          <p class="oss-repo">neuml/txtai · PR #1690</p>
+          <h2><a href="https://github.com/neuml/txtai/pull/1690" target="_blank" rel="noopener">Cap cluster count at the training-set size</a></h2>
+          <p>
+            A small index could request more clusters than rows and fail with
+            <code>n_samples ≥ n_clusters</code>. Capped <code>nlist</code> at the number of
+            training rows.
+          </p>
+        </div>
+        <div class="oss-side">
+          <span class="status status-upstream">Upstream</span>
+          <a class="read-link" href="https://github.com/neuml/txtai/pull/1690" target="_blank" rel="noopener">View PR {% include icon.html name="arrow-up-right" %}</a>
+        </div>
+      </li>
+
+      <li class="oss-card">
+        <div>
+          <p class="oss-repo">i-am-bee/beeai-framework · PR #2058</p>
+          <h2><a href="https://github.com/i-am-bee/beeai-framework/pull/2058" target="_blank" rel="noopener">Keep the conversation across A2A tasks</a></h2>
+          <p>
+            The TypeScript A2A server reset agent memory on every task, so a follow-up task sharing a
+            <code>contextId</code> lost the earlier turns. It now keeps one memory per context id,
+            matching the Python server.
+          </p>
+        </div>
+        <div class="oss-side">
+          <span class="status status-upstream">Upstream</span>
+          <a class="read-link" href="https://github.com/i-am-bee/beeai-framework/pull/2058" target="_blank" rel="noopener">View PR {% include icon.html name="arrow-up-right" %}</a>
+        </div>
+      </li>
+
+      <li class="oss-card">
+        <div>
+          <p class="oss-repo">strands-agents/harness-sdk · PR #6881</p>
+          <h2><a href="https://github.com/strands-agents/harness-sdk/pull/6881" target="_blank" rel="noopener">Send function responses in their own user turn</a></h2>
+          <p>
+            Vertex AI rejects a user turn whose function responses are followed by text. The
+            Gemini adapter now splits such a turn in two — responses first, remaining parts in a
+            second user turn — with tests mirroring the Python SDK.
+          </p>
+        </div>
+        <div class="oss-side">
+          <span class="status status-upstream">Upstream</span>
+          <a class="read-link" href="https://github.com/strands-agents/harness-sdk/pull/6881" target="_blank" rel="noopener">View PR {% include icon.html name="arrow-up-right" %}</a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>

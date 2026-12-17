@@ -8,9 +8,9 @@
     </a>
 
     <nav class="nav" aria-label="Primary">
+      <a href="{{ '/#projects' | relative_url }}">Projects</a>
       <a href="{{ '/#about' | relative_url }}">About</a>
       <a href="{{ '/#experience' | relative_url }}">Experience</a>
-      <a href="{{ '/#projects' | relative_url }}">Projects</a>
       <a href="{{ '/#open-source' | relative_url }}">Open source</a>
       <a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog/' %} aria-current="page"{% endif %}>Blog</a>
       <a href="{{ '/#contact' | relative_url }}">Contact</a>
@@ -36,12 +36,12 @@
 
   <div class="mobile-nav" id="mobile-nav" data-mobile-nav hidden>
     <nav aria-label="Mobile">
-      <a href="{{ '/#about' | relative_url }}"><span>About</span><span class="mobile-num">01</span></a>
-      <a href="{{ '/#experience' | relative_url }}"><span>Experience</span><span class="mobile-num">02</span></a>
-      <a href="{{ '/#projects' | relative_url }}"><span>Projects</span><span class="mobile-num">03</span></a>
-      <a href="{{ '/#open-source' | relative_url }}"><span>Open source</span><span class="mobile-num">04</span></a>
-      <a href="{{ '/blog/' | relative_url }}"><span>Blog</span><span class="mobile-num">05</span></a>
-      <a href="{{ '/#contact' | relative_url }}"><span>Contact</span><span class="mobile-num">06</span></a>
+      <a href="{{ '/#projects' | relative_url }}">Projects</a>
+      <a href="{{ '/#about' | relative_url }}">About</a>
+      <a href="{{ '/#experience' | relative_url }}">Experience</a>
+      <a href="{{ '/#open-source' | relative_url }}">Open source</a>
+      <a href="{{ '/blog/' | relative_url }}">Blog</a>
+      <a href="{{ '/#contact' | relative_url }}">Contact</a>
     </nav>
     <div class="mobile-nav-actions">
       <a class="btn btn-primary" href="{{ '/resume.pdf' | relative_url }}?v=2026-12-15" target="_blank" rel="noopener">

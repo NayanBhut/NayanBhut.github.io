@@ -6,7 +6,7 @@ description: "Senior iOS engineer with 8+ years building Swift apps for Nike ME,
   <div class="wrap">
     <div class="hero-inner">
       <p class="availability">
-        <span class="pulse-dot" aria-hidden="true"></span>
+        <span class="availability-dot" aria-hidden="true"></span>
         Available across India · Remote or relocation
       </p>
 
@@ -19,19 +19,16 @@ description: "Senior iOS engineer with 8+ years building Swift apps for Nike ME,
       </p>
 
       <p class="hero-pitch">
-        I build fast, reliable iOS apps in Swift. For the last eight years I've shipped retail
-        and commerce products — including Nike ME, Under Armour ME and Sun &amp; Sand Sports —
-        used by more than 10,000 people.
+        I lead iOS development for Nike ME, Under Armour ME and Sun &amp; Sand Sports,
+        with a focus on app performance and reliable releases.
       </p>
 
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#contact">Get in touch</a>
+        <a class="btn btn-primary" href="#projects">View selected work</a>
         <a class="btn btn-secondary" href="{{ '/resume.pdf' | relative_url }}?v=2026-12-15" target="_blank" rel="noopener">
           {% include icon.html name="doc" %}<span>Résumé (PDF)</span>
         </a>
-        <a class="btn btn-tertiary" href="https://github.com/NayanBhut" target="_blank" rel="noopener">
-          {% include icon.html name="github" %}<span>GitHub</span>
-        </a>
+        <a class="btn btn-tertiary" href="#contact">Get in touch</a>
       </div>
 
       <dl class="hero-stats">
@@ -45,123 +42,84 @@ description: "Senior iOS engineer with 8+ years building Swift apps for Nike ME,
         </div>
         <div class="hero-stat">
           <dt>0.3%</dt>
-          <dd>crash rate, down from 2.1%</dd>
+          <dd>Nike ME crash rate, down from 2.1%</dd>
         </div>
       </dl>
     </div>
   </div>
 </section>
 
-<section class="section" id="about">
+<section class="section" id="projects" aria-labelledby="projects-title">
   <div class="wrap">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow">01 — About</p>
-      <h2>Eight years of iOS, measured in crash rates and release cycles.</h2>
+    <div class="section-head">
+      <h2 id="projects-title">Selected work</h2>
     </div>
 
-    <div class="about-grid">
-      <div class="about-copy" data-reveal>
-        <p>
-          I'm a senior iOS engineer based in India. At <strong>Brainvire Infotech</strong> I lead
-          iOS development for Nike ME, Under Armour ME and Sun &amp; Sand Sports — retail apps
-          serving <strong>10K+ active users</strong> — where my work has cut crash rates by 30%
-          and improved performance by 40% across the portfolio.
-        </p>
-        <p>
-          Most of my work is Swift: SwiftUI and UIKit, MVVM and Clean Swift, async/await and
-          Combine. I care about the unglamorous parts — main-thread budget, caching, release
-          automation — because that is where apps actually become reliable. I've reduced network
-          calls by 25%, improved responsiveness by 40%, and cut deployment time by 50% with
-          fastlane and Bitrise.
-        </p>
-        <p>
-          I also build AI-assisted developer tooling: local Ollama models and MCP tools inside
-          Xcode (35% less boilerplate), a custom MCP server in Swift for worklog automation, and a
-          self-hosted n8n pipeline on Docker and Oracle Cloud. Along the way I've mentored 5+
-          iOS developers on Swift, MVVM and VIPER.
-        </p>
-
-        <div class="toolbox" aria-label="Technical toolkit">
-          <div class="toolbox-row">
-            <span class="toolbox-label">Languages</span>
-            <ul class="chips">
-              <li>Swift</li><li>Objective-C</li><li>Shell</li><li>SQL</li>
-            </ul>
-          </div>
-          <div class="toolbox-row">
-            <span class="toolbox-label">iOS</span>
-            <ul class="chips">
-              <li>SwiftUI</li><li>UIKit</li><li>Combine</li><li>async/await</li>
-              <li>Core Data</li><li>SwiftData</li><li>AVFoundation</li><li>CloudKit</li>
-            </ul>
-          </div>
-          <div class="toolbox-row">
-            <span class="toolbox-label">Architecture</span>
-            <ul class="chips">
-              <li>MVVM</li><li>Clean Swift</li><li>VIPER</li><li>MVC</li><li>Modularisation</li>
-            </ul>
-          </div>
-          <div class="toolbox-row">
-            <span class="toolbox-label">Quality</span>
-            <ul class="chips">
-              <li>XCTest</li><li>XCUITest</li><li>TDD</li><li>Instruments</li><li>Code review</li>
-            </ul>
-          </div>
-          <div class="toolbox-row">
-            <span class="toolbox-label">Delivery</span>
-            <ul class="chips">
-              <li>fastlane</li><li>Bitrise</li><li>GitHub Actions</li><li>Azure Pipelines</li>
-              <li>App Store Connect</li><li>TestFlight</li>
-            </ul>
-          </div>
-          <div class="toolbox-row">
-            <span class="toolbox-label">AI &amp; automation</span>
-            <ul class="chips">
-              <li>Ollama</li><li>MCP servers</li><li>OpenCode</li><li>Claude API</li>
-              <li>n8n</li><li>Postman scripting</li>
-            </ul>
-          </div>
+    <ul class="project-grid">
+      <li class="project-card featured-project">
+        <h3>Nike ME</h3>
+        <p>As senior iOS developer, built a modular SwiftUI catalogue and checkout with Apple Pay and Arabic/English support.</p>
+        <p class="project-result"><strong>2.1% to 0.3%</strong><span>Crash rate after profiling and optimising the catalogue</span></p>
+        <div class="card-links">
+          <a href="{{ '/work/nike-me/' | relative_url }}">Nike ME case study {% include icon.html name="arrow-right" %}</a>
         </div>
-      </div>
+      </li>
+      <li class="project-card featured-project">
+        <h3>Shipyard Connect for ASC</h3>
+        <p>Designed, built and shipped a native macOS app to manage releases and TestFlight builds.</p>
+        <p class="project-result"><strong>50 locales</strong><span>Release notes updated in one pass</span></p>
+        <div class="card-links">
+          <a href="{{ '/work/shipyard-connect/' | relative_url }}">Shipyard Connect case study {% include icon.html name="arrow-right" %}</a>
+        </div>
+      </li>
+      <li class="project-card featured-project">
+        <h3>Under Armour ME</h3>
+        <p>Led a three-person iOS team shipping personalised shopping and in-store features.</p>
+        <p class="project-result"><strong>20+ releases</strong><span>Zero critical post-release bugs</span></p>
+        <div class="card-links">
+          <a href="{{ '/work/under-armour-me/' | relative_url }}">Under Armour ME case study {% include icon.html name="arrow-right" %}</a>
+        </div>
+      </li>
+    </ul>
 
-      <aside class="facts" data-reveal aria-label="Quick facts">
-        <dl>
-          <div class="facts-row">
-            <dt>Based in</dt>
-            <dd>India — open to remote or relocation</dd>
-          </div>
-          <div class="facts-row">
-            <dt>Current</dt>
-            <dd>Senior iOS Software Engineer<br>Brainvire Infotech<br>May 2021 – Present</dd>
-          </div>
-          <div class="facts-row">
-            <dt>Education</dt>
-            <dd>B.E. Information Technology<br>Government Engineering College, Modasa<br>2014 – 2018</dd>
-          </div>
-          <div class="facts-row">
-            <dt>Focus</dt>
-            <dd>Swift, SwiftUI, UIKit<br>App Store delivery</dd>
-          </div>
-          <div class="facts-row">
-            <dt>Status</dt>
-            <dd>Open to senior iOS roles</dd>
-          </div>
-        </dl>
-      </aside>
+    <div class="section-actions">
+      <a class="btn btn-secondary" href="{{ '/projects/' | relative_url }}">All projects {% include icon.html name="arrow-right" %}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="about-title">About</h2>
+    </div>
+    <div class="about-copy about-summary">
+      <p>
+        I'm a senior iOS engineer based in India. At Brainvire Infotech, I lead development for
+        three retail apps. I focus on the work that keeps them reliable, from profiling the main
+        thread and improving caching to automating TestFlight and App Store releases.
+      </p>
+      <p>
+        I've mentored at least five iOS developers and built internal developer tools, including a Swift MCP
+        server for worklog automation. I also build and maintain Shipyard Connect, the macOS app
+        I use to prepare releases.
+      </p>
+      <ul class="chips" aria-label="Core skills">
+        <li>Swift</li><li>SwiftUI</li><li>UIKit</li><li>Swift concurrency</li>
+        <li>Instruments</li><li>XCTest</li><li>fastlane</li><li>Bitrise</li>
+      </ul>
     </div>
   </div>
 </section>
 
 <section class="section" id="experience">
   <div class="wrap">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow">02 — Experience</p>
-      <h2>Where I've worked.</h2>
-      <p>Official titles and dates, matching my résumé and LinkedIn.</p>
+    <div class="section-head">
+      <h2>Experience</h2>
     </div>
 
     <ol class="timeline">
-      <li class="job" data-reveal>
+      <li class="job">
         <div class="job-head">
           <h3 class="job-title">Senior iOS Software Engineer</h3>
           <span class="job-dates">May 2021 – Present</span>
@@ -171,33 +129,19 @@ description: "Senior iOS engineer with 8+ years building Swift apps for Nike ME,
           <li>
             Led iOS development for Nike ME, Under Armour ME and Sun &amp; Sand Sports
             (10K+ active users), architecting recommendations, rewards, checkout and inventory —
-            with a 30% crash reduction and 40% performance improvement.
+            helping reduce crash rates across the retail portfolio by 30%.
           </li>
           <li>
-            Integrated Ollama local LLMs and MCP tooling into Xcode, reducing boilerplate code
-            by 35% and speeding up prototyping.
-          </li>
-          <li>
-            Built a custom MCP server in Swift so AI agents can log work on the company portal
-            through LLM function calling.
-          </li>
-          <li>
-            Optimised API integrations and caching — 25% fewer network calls and 40% better
-            responsiveness.
+            Optimised API integrations and caching, reducing network calls by 25%.
           </li>
           <li>
             Built fastlane and Bitrise CI/CD pipelines, cutting deployment time by 50%, and
             mentored 5+ iOS developers on Swift, MVVM and VIPER.
           </li>
-          <li>
-            Automated API regression testing in Postman with PreRequest and PostResponse scripts,
-            and shipped a self-hosted n8n pipeline for AI-filtered job scraping, Google Sheets
-            logging and Telegram alerts.
-          </li>
         </ul>
       </li>
 
-      <li class="job" data-reveal>
+      <li class="job">
         <div class="job-head">
           <h3 class="job-title">iOS Software Engineer</h3>
           <span class="job-dates">June 2018 – May 2021</span>
@@ -225,490 +169,57 @@ description: "Senior iOS engineer with 8+ years building Swift apps for Nike ME,
   </div>
 </section>
 
-<section class="section" id="projects">
+<section class="section" id="open-source" aria-labelledby="open-source-title">
   <div class="wrap">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow">03 — Projects</p>
-      <h2>Shipped, and still shipping.</h2>
-      <p>
-        App Store products, a Chrome extension and developer tools. Two brand apps and my macOS
-        app have full case studies.
-      </p>
-    </div>
-
-    <ul class="project-grid">
-      <li class="project-card" data-reveal>
-        <div class="card-top">
-          <span class="status status-live">Live</span>
-          <span class="card-kind">App Store</span>
-        </div>
-        <h3><a href="{{ '/work/nike-me/' | relative_url }}">Nike ME</a></h3>
-        <p>
-          Modular SwiftUI catalogue and checkout for a 1K+ product sportswear store, with Apple
-          Pay and Arabic/English support.
-        </p>
-        <ul class="chips" aria-label="Stack">
-          <li>Swift</li><li>SwiftUI</li><li>MVVM</li><li>Apple Pay</li>
-        </ul>
-        <div class="card-links">
-          <a href="{{ '/work/nike-me/' | relative_url }}">Case study {% include icon.html name="arrow-right" %}</a>
-          <a href="https://apps.apple.com/ae/app/nike-sportswear-sneakers/id6444790147" target="_blank" rel="noopener">App Store {% include icon.html name="arrow-up-right" %}</a>
-        </div>
-      </li>
-
-      <li class="project-card" data-reveal>
-        <div class="card-top">
-          <span class="status status-live">Live</span>
-          <span class="card-kind">App Store</span>
-        </div>
-        <h3><a href="{{ '/work/under-armour-me/' | relative_url }}">Under Armour ME</a></h3>
-        <p>
-          Led a three-person team on personalised shopping, QR scanning and location-based
-          in-store experiences for a regional sportswear retailer.
-        </p>
-        <ul class="chips" aria-label="Stack">
-          <li>Swift</li><li>Combine</li><li>Branch</li><li>MoEngage</li><li>Salesforce</li>
-        </ul>
-        <div class="card-links">
-          <a href="{{ '/work/under-armour-me/' | relative_url }}">Case study {% include icon.html name="arrow-right" %}</a>
-          <a href="https://apps.apple.com/ae/app/under-armour-me-shop-online/id1591394964" target="_blank" rel="noopener">App Store {% include icon.html name="arrow-up-right" %}</a>
-        </div>
-      </li>
-
-      <li class="project-card" data-reveal>
-        <div class="card-top">
-          <span class="status status-live">Live</span>
-          <span class="card-kind">App Store</span>
-        </div>
-        <h3>Sun &amp; Sand Sports</h3>
-        <p>
-          Multi-brand commerce app with instant filtering across 10K+ SKUs and a CMS-driven
-          JSON:API homepage.
-        </p>
-        <ul class="chips" aria-label="Stack">
-          <li>Swift</li><li>Clean Swift</li><li>UIKit</li><li>JSON:API</li><li>Kingfisher</li>
-        </ul>
-        <div class="card-links">
-          <a href="https://apps.apple.com/us/app/sun-sand-sports-shop-online/id1163601891" target="_blank" rel="noopener">App Store {% include icon.html name="arrow-up-right" %}</a>
-        </div>
-      </li>
-
-      <li class="project-card" data-reveal>
-        <div class="card-top">
-          <span class="status status-live">Live</span>
-          <span class="card-kind">Mac App Store</span>
-        </div>
-        <h3><a href="{{ '/work/shipyard-connect/' | relative_url }}">Shipyard Connect for ASC</a></h3>
-        <p>
-          Native macOS client for the App Store Connect API: release notes across 50 locales,
-          build monitoring and beta operations without the web portal. Shipping on the Mac App
-          Store since November 2026.
-        </p>
-        <ul class="chips" aria-label="Stack">
-          <li>SwiftUI</li><li>Strict concurrency</li><li>App Store Connect API</li><li>Keychain</li>
-        </ul>
-        <div class="card-links">
-          <a href="{{ '/work/shipyard-connect/' | relative_url }}">Case study {% include icon.html name="arrow-right" %}</a>
-          <a href="https://apps.apple.com/us/app/shipyard-connect-for-asc/id6820384178?mt=12" target="_blank" rel="noopener">Mac App Store {% include icon.html name="arrow-up-right" %}</a>
-        </div>
-      </li>
-
-      <li class="project-card" data-reveal>
-        <div class="card-top">
-          <span class="status status-live">Live</span>
-          <span class="card-kind">App Store</span>
-        </div>
-        <h3>PipelineDeck: CI/CD Monitor</h3>
-        <p>
-          Azure DevOps from an iPhone or iPad: browse projects and pipelines, search build logs,
-          follow active runs and approve releases.
-        </p>
-        <ul class="chips" aria-label="Stack">
-          <li>Azure DevOps</li><li>Pipelines</li><li>Build logs</li><li>Approvals</li>
-        </ul>
-        <div class="card-links">
-          <a href="https://apps.apple.com/us/app/pipelinedeck-ci-cd-monitor/id6828979702" target="_blank" rel="noopener">App Store {% include icon.html name="arrow-up-right" %}</a>
-        </div>
-      </li>
-
-      <li class="project-card" data-reveal>
-        <div class="card-top">
-          <span class="status status-live">Live</span>
-          <span class="card-kind">Chrome extension</span>
-        </div>
-        <h3>Read Along</h3>
-        <p>
-          Local-first read-aloud extension for the browser. No account, no cloud speech service
-          and no analytics.
-        </p>
-        <ul class="chips" aria-label="Features">
-          <li>Chrome extension</li><li>Text-to-speech</li><li>Local-first</li>
-        </ul>
-        <div class="card-links">
-          <a href="https://chromewebstore.google.com/detail/read-along/daidbadgjkeambnjhaafphcbjcpngf" target="_blank" rel="noopener">Chrome Web Store {% include icon.html name="arrow-up-right" %}</a>
-          <a href="https://nayanbhut.github.io/read-along-site/" target="_blank" rel="noopener">Site {% include icon.html name="arrow-up-right" %}</a>
-        </div>
-      </li>
-
-      <li class="project-card" data-reveal>
-        <div class="card-top">
-          <span class="status status-live">Live</span>
-          <span class="card-kind">Developer tool</span>
-        </div>
-        <h3>JSON:API Lens</h3>
-        <p>
-          Dependency-free viewer and validator that resolves nested JSON:API relationships,
-          detects cycles and explains missing linkage.
-        </p>
-        <ul class="chips" aria-label="Stack">
-          <li>JavaScript</li><li>JSON:API</li><li>No dependencies</li><li>26 tests</li>
-        </ul>
-        <div class="card-links">
-          <a href="https://nayanbhut.github.io/jsonapi-lens/" target="_blank" rel="noopener">Open the tool {% include icon.html name="arrow-up-right" %}</a>
-          <a href="https://github.com/NayanBhut/jsonapi-lens" target="_blank" rel="noopener">GitHub {% include icon.html name="arrow-up-right" %}</a>
-        </div>
-      </li>
-
-      <li class="project-card" data-reveal>
-        <div class="card-top">
-          <span class="status status-live">Live</span>
-          <span class="card-kind">App Store</span>
-        </div>
-        <h3>Medznat</h3>
-        <p>
-          Medical knowledge platform with video playback and bilingual English/Russian support.
-        </p>
-        <ul class="chips" aria-label="Stack">
-          <li>UIKit</li><li>AVFoundation</li><li>Localisation</li>
-        </ul>
-        <div class="card-links">
-          <a href="https://apps.apple.com/in/app/medznat/id1111506408" target="_blank" rel="noopener">App Store {% include icon.html name="arrow-up-right" %}</a>
-        </div>
-      </li>
-
-      <li class="project-card" data-reveal>
-        <div class="card-top">
-          <span class="status status-live">Live</span>
-          <span class="card-kind">App Store</span>
-        </div>
-        <h3>Trophy Cloud</h3>
-        <p>
-          Automotive event platform with real-time chat and a participant voting system.
-        </p>
-        <ul class="chips" aria-label="Stack">
-          <li>Swift</li><li>WebSockets</li><li>Realtime</li>
-        </ul>
-        <div class="card-links">
-          <a href="https://apps.apple.com/us/app/trophy-cloud/id1399027300" target="_blank" rel="noopener">App Store {% include icon.html name="arrow-up-right" %}</a>
-        </div>
-      </li>
-
-      <li class="project-card" data-reveal>
-        <div class="card-top">
-          <span class="status status-oss">Shipped</span>
-          <span class="card-kind">App Store · Tristate</span>
-        </div>
-        <h3>TFL Podcasts</h3>
-        <p>
-          Audio streaming app with offline playback and SQLite-backed player state. Built at
-          Tristate; no longer listed on the App Store.
-        </p>
-        <ul class="chips" aria-label="Stack">
-          <li>AVKit</li><li>SQLite</li><li>Offline</li>
-        </ul>
-      </li>
-    </ul>
-
-    <p class="more-projects">
-      Also shipped: <a href="https://apps.apple.com/au/app/anco-turf/id1477293063" target="_blank" rel="noopener">Anco Turf</a>,
-      a turf-commerce app with MapKit delivery tracking, and Strawl, a REST backend in Perfect Swift on AWS.
-      Code and side projects live on <a href="https://github.com/NayanBhut" target="_blank" rel="noopener">GitHub</a>.
-    </p>
-  </div>
-</section>
-
-<section class="section" id="open-source">
-  <div class="wrap">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow">04 — Open source</p>
-      <h2>Public work, in the open.</h2>
-      <p>
-        Merged pull requests from repositories I maintain — each with a write-up of the problem,
-        the fix, the tests and the trade-offs — plus a few contributions upstream to projects I
-        don't own.
-      </p>
+    <div class="section-head">
+      <h2 id="open-source-title">Open source</h2>
     </div>
 
     <ul class="oss-list">
-      <li class="oss-card" data-reveal>
-        <div>
-          <p class="oss-repo">Shipyard Connect · PR #30</p>
-          <h3><a href="{{ '/open-source/keychain-team-persistence/' | relative_url }}">Stop Keychain prompts on every launch</a></h3>
-          <p>
-            macOS asked for Keychain access repeatedly and forgot the selected team. Fixed with a
-            name-only default team, a one-time migration that never re-asks after denial, and
-            per-team caches.
-          </p>
-        </div>
-        <div class="oss-side">
-          <span class="status status-oss">Merged</span>
-          <a class="read-link" href="{{ '/open-source/keychain-team-persistence/' | relative_url }}">Read write-up {% include icon.html name="arrow-right" %}</a>
-        </div>
-      </li>
-
-      <li class="oss-card" data-reveal>
-        <div>
-          <p class="oss-repo">Shipyard Connect · PR #31</p>
-          <h3><a href="{{ '/open-source/swift6-security-audit/' | relative_url }}">A strict-concurrency and security audit</a></h3>
-          <p>
-            21 files hardened: actor-isolated icon cache, explicit <code>@MainActor</code>
-            boundaries, SHA-256 JWT cache keys and five new CSR validation tests.
-          </p>
-        </div>
-        <div class="oss-side">
-          <span class="status status-oss">Merged</span>
-          <a class="read-link" href="{{ '/open-source/swift6-security-audit/' | relative_url }}">Read write-up {% include icon.html name="arrow-right" %}</a>
-        </div>
-      </li>
-
-      <li class="oss-card" data-reveal>
-        <div>
-          <p class="oss-repo">Shipyard Connect · PR #22</p>
-          <h3><a href="{{ '/open-source/pr-review-chunking/' | relative_url }}">Review every line of a 237k-character PR</a></h3>
-          <p>
-            The automated review silently truncated diffs at 200k characters. Replaced it with
-            file-boundary chunking, carry-over context and 325 lines of tests.
-          </p>
-        </div>
-        <div class="oss-side">
-          <span class="status status-oss">Merged</span>
-          <a class="read-link" href="{{ '/open-source/pr-review-chunking/' | relative_url }}">Read write-up {% include icon.html name="arrow-right" %}</a>
-        </div>
-      </li>
-
-      <li class="oss-card" data-reveal>
-        <div>
-          <p class="oss-repo">NayanBhut/Azure-PipeLine-Mobile · PR #12</p>
-          <h3><a href="{{ '/open-source/ci-runner-context/' | relative_url }}">Fix a CI workflow that could not start</a></h3>
-          <p>
-            <code>runner.temp</code> is not available in a job-level <code>env</code> block.
-            Switched to <code>github.workspace</code> and verified with actionlint plus the PR's
-            own CI run.
-          </p>
-        </div>
-        <div class="oss-side">
-          <span class="status status-oss">Merged</span>
-          <a class="read-link" href="{{ '/open-source/ci-runner-context/' | relative_url }}">Read write-up {% include icon.html name="arrow-right" %}</a>
-        </div>
-      </li>
-
-      <li class="oss-card" data-reveal>
+      <li class="oss-card">
         <div>
           <p class="oss-repo">mozilla-mobile/firefox-ios · PR #36797</p>
           <h3><a href="https://github.com/mozilla-mobile/firefox-ios/pull/36797" target="_blank" rel="noopener">Fix the Preview button label contrast on iOS 26</a></h3>
           <p>
-            iOS 26 renders the done-style bar button as a filled capsule, and the default white
-            label failed 4.5:1 contrast on light action tints. Now applies
-            <code>textInverted</code> for every theme, with a regression test.
+            Fixed a contrast regression in the Preview button and added a test that covers every theme.
           </p>
-        </div>
-        <div class="oss-side">
-          <span class="status status-upstream">Upstream</span>
-          <a class="read-link" href="https://github.com/mozilla-mobile/firefox-ios/pull/36797" target="_blank" rel="noopener">View PR {% include icon.html name="arrow-up-right" %}</a>
         </div>
       </li>
 
-      <li class="oss-card" data-reveal>
-        <div>
-          <p class="oss-repo">open-telemetry/opentelemetry-swift · PR #1307</p>
-          <h3><a href="https://github.com/open-telemetry/opentelemetry-swift/pull/1307" target="_blank" rel="noopener">Record error.type for stable HTTP errors</a></h3>
-          <p>
-            4xx/5xx responses now set <code>error.type</code> to the string status code and drop the
-            redundant description, with old-semconv behaviour unchanged. Tests for 200, 404 and 500.
-          </p>
-        </div>
-        <div class="oss-side">
-          <span class="status status-upstream">Upstream</span>
-          <a class="read-link" href="https://github.com/open-telemetry/opentelemetry-swift/pull/1307" target="_blank" rel="noopener">View PR {% include icon.html name="arrow-up-right" %}</a>
-        </div>
-      </li>
-
-      <li class="oss-card" data-reveal>
-        <div>
-          <p class="oss-repo">open-telemetry/opentelemetry-swift · PR #1322</p>
-          <h3><a href="https://github.com/open-telemetry/opentelemetry-swift/pull/1322" target="_blank" rel="noopener">Preserve the W3C random trace flag</a></h3>
-          <p>
-            Every span context was built with only the sampled bit, so root spans never set the W3C
-            Trace Context Level 2 <code>random</code> flag and child spans dropped it from their parent.
-            Added <code>IdGenerator.generatesRandomTraceIds</code> plus 11 span-builder tests.
-          </p>
-        </div>
-        <div class="oss-side">
-          <span class="status status-upstream">Upstream</span>
-          <a class="read-link" href="https://github.com/open-telemetry/opentelemetry-swift/pull/1322" target="_blank" rel="noopener">View PR {% include icon.html name="arrow-up-right" %}</a>
-        </div>
-      </li>
-
-      <li class="oss-card" data-reveal>
-        <div>
-          <p class="oss-repo">open-telemetry/opentelemetry-swift · PR #1371</p>
-          <h3><a href="https://github.com/open-telemetry/opentelemetry-swift/pull/1371" target="_blank" rel="noopener">Re-export the common config module from exporter targets</a></h3>
-          <p>
-            Exporter initializers take <code>OtlpConfiguration</code>, but it lives in a shared
-            module that was not re-exported — importing an OTLP exporter product alone was not
-            enough to name it, so the documented sample did not compile. Each exporter target
-            now re-exports it, with regression tests.
-          </p>
-        </div>
-        <div class="oss-side">
-          <span class="status status-upstream">Upstream</span>
-          <a class="read-link" href="https://github.com/open-telemetry/opentelemetry-swift/pull/1371" target="_blank" rel="noopener">View PR {% include icon.html name="arrow-up-right" %}</a>
-        </div>
-      </li>
-
-      <li class="oss-card" data-reveal>
-        <div>
-          <p class="oss-repo">open-telemetry/opentelemetry-swift · PR #1372</p>
-          <h3><a href="https://github.com/open-telemetry/opentelemetry-swift/pull/1372" target="_blank" rel="noopener">Make trait stubs conform to the exporter protocols</a></h3>
-          <p>
-            Without its package trait, an exporter type was an unavailable stub that did not
-            conform to its protocol, so client code failed with a conformance error and the
-            helpful missing-trait message never appeared. Stubs now conform (calls return
-            failure; the types stay unavailable), verified with an external client compile.
-          </p>
-        </div>
-        <div class="oss-side">
-          <span class="status status-upstream">Upstream</span>
-          <a class="read-link" href="https://github.com/open-telemetry/opentelemetry-swift/pull/1372" target="_blank" rel="noopener">View PR {% include icon.html name="arrow-up-right" %}</a>
-        </div>
-      </li>
-
-      <li class="oss-card" data-reveal>
+      <li class="oss-card">
         <div>
           <p class="oss-repo">nicklockwood/SwiftFormat · PR #2992</p>
           <h3><a href="https://github.com/nicklockwood/SwiftFormat/pull/2992" target="_blank" rel="noopener">Don't make parent-injected SwiftUI properties private</a></h3>
           <p>
-            The <code>privateSwiftUIDynamicProperties</code> rule made <code>@ObservedObject</code> private,
-            which also made the synthesized memberwise initializer private — so a parent view could no
-            longer construct the child. Added a preserve-list option (defaults to
-            <code>@Binding</code>, <code>@ObservedObject</code>) with tests.
+            Updated the privacy rule to preserve parent-injected properties such as
+            <code>@Binding</code> and <code>@ObservedObject</code>, keeping SwiftUI view initializers callable.
           </p>
-        </div>
-        <div class="oss-side">
-          <span class="status status-upstream">Upstream</span>
-          <a class="read-link" href="https://github.com/nicklockwood/SwiftFormat/pull/2992" target="_blank" rel="noopener">View PR {% include icon.html name="arrow-up-right" %}</a>
         </div>
       </li>
 
-      <li class="oss-card" data-reveal>
+      <li class="oss-card">
         <div>
-          <p class="oss-repo">MervinPraison/PraisonAI · PR #6737</p>
-          <h3><a href="https://github.com/MervinPraison/PraisonAI/pull/6737" target="_blank" rel="noopener">Route the ACP CLI handler through the wrapper bridge</a></h3>
+          <p class="oss-repo">open-telemetry/opentelemetry-swift · PR #1322</p>
+          <h3><a href="https://github.com/open-telemetry/opentelemetry-swift/pull/1322" target="_blank" rel="noopener">Preserve the W3C random trace flag</a></h3>
           <p>
-            The ACP CLI imported a module that no longer exists after the code extraction. Re-routed
-            it to the single implementation in the bridge.
+            Fixed how root and child spans set and propagate the W3C random trace flag,
+            with 11 span-builder tests.
           </p>
-        </div>
-        <div class="oss-side">
-          <span class="status status-upstream">Upstream</span>
-          <a class="read-link" href="https://github.com/MervinPraison/PraisonAI/pull/6737" target="_blank" rel="noopener">View PR {% include icon.html name="arrow-up-right" %}</a>
-        </div>
-      </li>
-
-      <li class="oss-card" data-reveal>
-        <div>
-          <p class="oss-repo">neuml/txtai · PR #1734</p>
-          <h3><a href="https://github.com/neuml/txtai/pull/1734" target="_blank" rel="noopener">Bound Cluster search limits below one</a></h3>
-          <p>
-            A <code>Cluster</code> sliced merged shard results with the raw request limit, so
-            <code>0</code> fell back to the default of 10 and negatives sliced from the end —
-            while a single index bounds the same request to 1–250. <code>Cluster.limit</code>
-            now applies the same bound, with tests.
-          </p>
-        </div>
-        <div class="oss-side">
-          <span class="status status-upstream">Upstream</span>
-          <a class="read-link" href="https://github.com/neuml/txtai/pull/1734" target="_blank" rel="noopener">View PR {% include icon.html name="arrow-up-right" %}</a>
-        </div>
-      </li>
-
-      <li class="oss-card" data-reveal>
-        <div>
-          <p class="oss-repo">neuml/txtai · PR #1692</p>
-          <h3><a href="https://github.com/neuml/txtai/pull/1692" target="_blank" rel="noopener">Search at least one block when nprobe is zero</a></h3>
-          <p>
-            A zero probe count silently scans no blocks. Clamped <code>nprobe</code> to one-or-more
-            so sparse vector search always returns results.
-          </p>
-        </div>
-        <div class="oss-side">
-          <span class="status status-upstream">Upstream</span>
-          <a class="read-link" href="https://github.com/neuml/txtai/pull/1692" target="_blank" rel="noopener">View PR {% include icon.html name="arrow-up-right" %}</a>
-        </div>
-      </li>
-
-      <li class="oss-card" data-reveal>
-        <div>
-          <p class="oss-repo">neuml/txtai · PR #1690</p>
-          <h3><a href="https://github.com/neuml/txtai/pull/1690" target="_blank" rel="noopener">Cap cluster count at the training-set size</a></h3>
-          <p>
-            A small index could request more clusters than rows and fail with
-            <code>n_samples ≥ n_clusters</code>. Capped <code>nlist</code> at the number of
-            training rows.
-          </p>
-        </div>
-        <div class="oss-side">
-          <span class="status status-upstream">Upstream</span>
-          <a class="read-link" href="https://github.com/neuml/txtai/pull/1690" target="_blank" rel="noopener">View PR {% include icon.html name="arrow-up-right" %}</a>
-        </div>
-      </li>
-
-      <li class="oss-card" data-reveal>
-        <div>
-          <p class="oss-repo">i-am-bee/beeai-framework · PR #2058</p>
-          <h3><a href="https://github.com/i-am-bee/beeai-framework/pull/2058" target="_blank" rel="noopener">Keep the conversation across A2A tasks</a></h3>
-          <p>
-            The TypeScript A2A server reset agent memory on every task, so a follow-up task sharing a
-            <code>contextId</code> lost the earlier turns. It now keeps one memory per context id,
-            matching the Python server.
-          </p>
-        </div>
-        <div class="oss-side">
-          <span class="status status-upstream">Upstream</span>
-          <a class="read-link" href="https://github.com/i-am-bee/beeai-framework/pull/2058" target="_blank" rel="noopener">View PR {% include icon.html name="arrow-up-right" %}</a>
-        </div>
-      </li>
-
-      <li class="oss-card" data-reveal>
-        <div>
-          <p class="oss-repo">strands-agents/harness-sdk · PR #6881</p>
-          <h3><a href="https://github.com/strands-agents/harness-sdk/pull/6881" target="_blank" rel="noopener">Send function responses in their own user turn</a></h3>
-          <p>
-            Vertex AI rejects a user turn whose function responses are followed by text. The
-            Gemini adapter now splits such a turn in two — responses first, remaining parts in a
-            second user turn — with tests mirroring the Python SDK.
-          </p>
-        </div>
-        <div class="oss-side">
-          <span class="status status-upstream">Upstream</span>
-          <a class="read-link" href="https://github.com/strands-agents/harness-sdk/pull/6881" target="_blank" rel="noopener">View PR {% include icon.html name="arrow-up-right" %}</a>
         </div>
       </li>
     </ul>
 
-    <p class="oss-note">
-      Every link goes to the real pull request on GitHub. Smaller repos and experiments are on
-      <a href="https://github.com/NayanBhut" target="_blank" rel="noopener">github.com/NayanBhut</a>.
-    </p>
+    <div class="section-actions">
+      <a class="btn btn-secondary" href="{{ '/open-source/' | relative_url }}">All contributions {% include icon.html name="arrow-right" %}</a>
+    </div>
   </div>
 </section>
 
 <section class="section" id="contact">
   <div class="wrap">
-    <div class="contact-card" data-reveal>
+    <div class="contact-card">
       <div>
-        <p class="eyebrow">05 — Contact</p>
-        <h2>Let's talk.</h2>
+        <h2>Contact</h2>
         <p class="contact-lede">
           I'm open to senior iOS roles across India — remote or relocation. Email is the fastest
           way to reach me.
@@ -723,11 +234,6 @@ description: "Senior iOS engineer with 8+ years building Swift apps for Nike ME,
           </button>
         </div>
         <p class="copy-status" data-copy-status aria-live="polite"></p>
-
-        <p class="availability" style="margin-top: 18px; margin-bottom: 0;">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          Available across India · Remote or relocation
-        </p>
       </div>
 
       <div class="contact-links">

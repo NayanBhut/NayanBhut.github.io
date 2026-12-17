@@ -3,7 +3,6 @@
   'use strict';
 
   var root = document.documentElement;
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
   /* ----------------------------------------------------------------------
@@ -116,43 +115,6 @@
     window.addEventListener('resize', function () {
       if (window.innerWidth > 960) setMenu(false);
     });
-  }
-
-  /* ----------------------------------------------------------------------
-     Reveal on scroll. Space is always reserved; nothing reflows.
-     ---------------------------------------------------------------------- */
-  var revealItems = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
-
-  function revealAll() {
-    revealItems.forEach(function (el) {
-      el.classList.add('is-in');
-    });
-  }
-
-  if (revealItems.length) {
-    if (reduceMotion.matches || !('IntersectionObserver' in window)) {
-      revealAll();
-    } else {
-      var observer = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-in');
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { rootMargin: '0px 0px -6% 0px', threshold: 0 }
-      );
-
-      revealItems.forEach(function (el) {
-        observer.observe(el);
-      });
-
-      /* Safety net: if the observer never fires (odd embedded browser),
-         content becomes visible rather than staying hidden. */
-      window.setTimeout(revealAll, 4000);
-    }
   }
 
   /* ----------------------------------------------------------------------

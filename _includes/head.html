@@ -57,18 +57,14 @@
   <script>
     (function () {
       var root = document.documentElement;
-      root.classList.add('js');
       try {
         var saved = localStorage.getItem('theme');
         if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
       } catch (e) {}
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        root.classList.add('reduce-motion');
-      }
     })();
   </script>
 
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=2026-11-28">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=2026-12-17">
 
   {%- if page.url == "/" %}
   <script type="application/ld+json">

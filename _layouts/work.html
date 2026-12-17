@@ -4,7 +4,7 @@ layout: default
 <article class="work-page">
   <header class="work-hero">
     <div class="wrap">
-      <a class="back-link" href="{{ '/#projects' | relative_url }}"><span aria-hidden="true">←</span> All projects</a>
+      <a class="back-link" href="{{ '/projects/' | relative_url }}"><span aria-hidden="true">←</span> All projects</a>
       <p class="eyebrow">Case study{% if page.kicker %} · {{ page.kicker }}{% endif %}</p>
       <h1>{{ page.title }}</h1>
       <p class="work-summary">{{ page.summary }}</p>
@@ -48,7 +48,7 @@ layout: default
   </div>
 
   <nav class="work-next wrap" aria-label="More case studies">
-    <a href="{{ '/#projects' | relative_url }}">
+    <a href="{{ '/projects/' | relative_url }}">
       <span class="eyebrow">More work</span>
       <span class="work-next-title">All projects <span aria-hidden="true">→</span></span>
     </a>
