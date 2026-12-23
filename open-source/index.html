@@ -176,6 +176,23 @@ description: "Upstream pull requests and engineering write-ups from projects I m
 
       <li class="oss-card">
         <div>
+          <p class="oss-repo">apple/swift-certificates · PR #348</p>
+          <h2><a href="https://github.com/apple/swift-certificates/pull/348" target="_blank" rel="noopener">Match the SHA-512 case in OCSPCertID hash normalization</a></h2>
+          <p>
+            The hash-algorithm normalization in <code>OCSPCertID</code> matched
+            <code>.sha1UsingNil</code> in the SHA-512 branch (a copy-paste typo, masked by the
+            SHA-1 case above it). Corrected to <code>.sha512UsingNil</code>, with a round-trip
+            test covering every algorithm form.
+          </p>
+        </div>
+        <div class="oss-side">
+          <span class="status status-upstream">Upstream</span>
+          <a class="read-link" href="https://github.com/apple/swift-certificates/pull/348" target="_blank" rel="noopener">View PR {% include icon.html name="arrow-up-right" %}</a>
+        </div>
+      </li>
+
+      <li class="oss-card">
+        <div>
           <p class="oss-repo">MervinPraison/PraisonAI · PR #6737</p>
           <h2><a href="https://github.com/MervinPraison/PraisonAI/pull/6737" target="_blank" rel="noopener">Route the ACP CLI handler through the wrapper bridge</a></h2>
           <p>
