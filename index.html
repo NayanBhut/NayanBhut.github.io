@@ -10,7 +10,7 @@ description: "Senior iOS engineer with 8+ years building Swift apps for Nike ME,
         Available across India · Remote or relocation
       </p>
 
-      <h1 id="hero-title">Nayan Bhut</h1>
+      <h1 id="hero-title">Nayan <span class="hero-serif">Bhut</span></h1>
 
       <p class="hero-role">
         Senior iOS Engineer
@@ -47,37 +47,40 @@ description: "Senior iOS engineer with 8+ years building Swift apps for Nike ME,
       </dl>
     </div>
   </div>
+  <a class="hero-scroll" href="#projects" aria-label="Scroll to selected work">
+    <span>Scroll</span><i aria-hidden="true"></i>
+  </a>
 </section>
 
 <section class="section" id="projects" aria-labelledby="projects-title">
   <div class="wrap">
-    <div class="section-head">
-      <h2 id="projects-title">Selected work</h2>
+    <div class="section-head" data-motion>
+      <h2 id="projects-title"><span class="section-index" aria-hidden="true">01</span> Selected work</h2>
     </div>
 
     <ul class="project-grid">
-      <li class="project-card featured-project">
+      <li class="project-card featured-project" data-motion>
         <h3>Nike ME</h3>
         <p>As senior iOS developer, built a modular SwiftUI catalogue and checkout with Apple Pay and Arabic/English support.</p>
         <p class="project-result"><strong>2.1% to 0.3%</strong><span>Crash rate after profiling and optimising the catalogue</span></p>
         <div class="card-links">
-          <a href="{{ '/work/nike-me/' | relative_url }}">Nike ME case study {% include icon.html name="arrow-right" %}</a>
+          <a href="{{ '/work/nike-me/' | relative_url }}" data-cursor-label="View">Nike ME case study {% include icon.html name="arrow-right" %}</a>
         </div>
       </li>
-      <li class="project-card featured-project">
+      <li class="project-card featured-project" data-motion>
         <h3>Shipyard Connect for ASC</h3>
         <p>Designed, built and shipped a native macOS app to manage releases and TestFlight builds.</p>
         <p class="project-result"><strong>50 locales</strong><span>Release notes updated in one pass</span></p>
         <div class="card-links">
-          <a href="{{ '/work/shipyard-connect/' | relative_url }}">Shipyard Connect case study {% include icon.html name="arrow-right" %}</a>
+          <a href="{{ '/work/shipyard-connect/' | relative_url }}" data-cursor-label="View">Shipyard Connect case study {% include icon.html name="arrow-right" %}</a>
         </div>
       </li>
-      <li class="project-card featured-project">
+      <li class="project-card featured-project" data-motion>
         <h3>Under Armour ME</h3>
         <p>Led a three-person iOS team shipping personalised shopping and in-store features.</p>
         <p class="project-result"><strong>20+ releases</strong><span>Zero critical post-release bugs</span></p>
         <div class="card-links">
-          <a href="{{ '/work/under-armour-me/' | relative_url }}">Under Armour ME case study {% include icon.html name="arrow-right" %}</a>
+          <a href="{{ '/work/under-armour-me/' | relative_url }}" data-cursor-label="View">Under Armour ME case study {% include icon.html name="arrow-right" %}</a>
         </div>
       </li>
     </ul>
@@ -90,21 +93,21 @@ description: "Senior iOS engineer with 8+ years building Swift apps for Nike ME,
 
 <section class="section" id="about" aria-labelledby="about-title">
   <div class="wrap">
-    <div class="section-head">
-      <h2 id="about-title">About</h2>
+    <div class="section-head" data-motion>
+      <h2 id="about-title"><span class="section-index" aria-hidden="true">02</span> About</h2>
     </div>
     <div class="about-copy about-summary">
-      <p>
+      <p data-motion>
         I'm a senior iOS engineer based in India. At Brainvire Infotech, I lead development for
         three retail apps. I focus on the work that keeps them reliable, from profiling the main
         thread and improving caching to automating TestFlight and App Store releases.
       </p>
-      <p>
+      <p data-motion>
         I've mentored at least five iOS developers and built internal developer tools, including a Swift MCP
         server for worklog automation. I also build and maintain Shipyard Connect, the macOS app
         I use to prepare releases.
       </p>
-      <ul class="chips" aria-label="Core skills">
+      <ul class="chips" aria-label="Core skills" data-motion>
         <li>Swift</li><li>SwiftUI</li><li>UIKit</li><li>Swift concurrency</li>
         <li>Instruments</li><li>XCTest</li><li>fastlane</li><li>Bitrise</li>
       </ul>
@@ -114,12 +117,12 @@ description: "Senior iOS engineer with 8+ years building Swift apps for Nike ME,
 
 <section class="section" id="experience">
   <div class="wrap">
-    <div class="section-head">
-      <h2>Experience</h2>
+    <div class="section-head" data-motion>
+      <h2><span class="section-index" aria-hidden="true">03</span> Experience</h2>
     </div>
 
     <ol class="timeline">
-      <li class="job">
+      <li class="job" data-motion>
         <div class="job-head">
           <h3 class="job-title">Senior iOS Software Engineer</h3>
           <span class="job-dates">May 2021 – Present</span>
@@ -141,7 +144,7 @@ description: "Senior iOS engineer with 8+ years building Swift apps for Nike ME,
         </ul>
       </li>
 
-      <li class="job">
+      <li class="job" data-motion>
         <div class="job-head">
           <h3 class="job-title">iOS Software Engineer</h3>
           <span class="job-dates">June 2018 – May 2021</span>
@@ -171,12 +174,12 @@ description: "Senior iOS engineer with 8+ years building Swift apps for Nike ME,
 
 <section class="section" id="open-source" aria-labelledby="open-source-title">
   <div class="wrap">
-    <div class="section-head">
-      <h2 id="open-source-title">Open source</h2>
+    <div class="section-head" data-motion>
+      <h2 id="open-source-title"><span class="section-index" aria-hidden="true">04</span> Open source</h2>
     </div>
 
     <ul class="oss-list">
-      <li class="oss-card">
+      <li class="oss-card" data-motion>
         <div>
           <p class="oss-repo">apple/swift-certificates · PR #348</p>
           <h3><a href="https://github.com/apple/swift-certificates/pull/348" target="_blank" rel="noopener">Match the SHA-512 case in OCSPCertID hash normalization</a></h3>
@@ -187,7 +190,7 @@ description: "Senior iOS engineer with 8+ years building Swift apps for Nike ME,
         </div>
       </li>
 
-      <li class="oss-card">
+      <li class="oss-card" data-motion>
         <div>
           <p class="oss-repo">mozilla-mobile/firefox-ios · PR #36797</p>
           <h3><a href="https://github.com/mozilla-mobile/firefox-ios/pull/36797" target="_blank" rel="noopener">Fix the Preview button label contrast on iOS 26</a></h3>
@@ -197,7 +200,7 @@ description: "Senior iOS engineer with 8+ years building Swift apps for Nike ME,
         </div>
       </li>
 
-      <li class="oss-card">
+      <li class="oss-card" data-motion>
         <div>
           <p class="oss-repo">nicklockwood/SwiftFormat · PR #2992</p>
           <h3><a href="https://github.com/nicklockwood/SwiftFormat/pull/2992" target="_blank" rel="noopener">Don't make parent-injected SwiftUI properties private</a></h3>
@@ -208,7 +211,7 @@ description: "Senior iOS engineer with 8+ years building Swift apps for Nike ME,
         </div>
       </li>
 
-      <li class="oss-card">
+      <li class="oss-card" data-motion>
         <div>
           <p class="oss-repo">open-telemetry/opentelemetry-swift · PR #1322</p>
           <h3><a href="https://github.com/open-telemetry/opentelemetry-swift/pull/1322" target="_blank" rel="noopener">Preserve the W3C random trace flag</a></h3>
@@ -228,9 +231,9 @@ description: "Senior iOS engineer with 8+ years building Swift apps for Nike ME,
 
 <section class="section" id="contact">
   <div class="wrap">
-    <div class="contact-card">
+    <div class="contact-card" data-motion>
       <div>
-        <h2>Contact</h2>
+        <h2><span class="section-index" aria-hidden="true">05</span> Contact</h2>
         <p class="contact-lede">
           I'm open to senior iOS roles across India — remote or relocation. Email is the fastest
           way to reach me.

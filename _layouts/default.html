@@ -2,11 +2,12 @@
 <html lang="en" id="top">
   {% include head.html %}
   <body class="page-{{ page.layout | default: 'default' }}">
+    <div class="scroll-progress" aria-hidden="true" data-scroll-progress></div>
     {% include header.html %}
     <main id="main">
       {{ content }}
     </main>
     {% include footer.html %}
-    <script src="{{ '/assets/js/site.js' | relative_url }}?v=2026-12-17" defer></script>
+    <script src="{{ '/assets/js/site.js' | relative_url }}?v=2026-12-27" defer></script>
   </body>
 </html>

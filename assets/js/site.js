@@ -224,4 +224,189 @@
       }
     });
   });
+
+  /* ----------------------------------------------------------------------
+     Motion: the head script sets .motion-ok only when motion is welcome.
+     This flag tells it site.js is alive so the CSS never stays hidden.
+     ---------------------------------------------------------------------- */
+  var motionOk = root.classList.contains('motion-ok');
+  root.classList.add('motion-ready');
+
+  /* ----------------------------------------------------------------------
+     Reading progress: a 2px accent line at the top of the page
+     ---------------------------------------------------------------------- */
+  var progressBar = document.querySelector('[data-scroll-progress]');
+  var progressTicking = false;
+
+  function updateProgress() {
+    progressTicking = false;
+    if (!progressBar) return;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    progressBar.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
+  }
+
+  if (progressBar) {
+    window.addEventListener(
+      'scroll',
+      function () {
+        if (!progressTicking) {
+          progressTicking = true;
+          window.requestAnimationFrame(updateProgress);
+        }
+      },
+      { passive: true }
+    );
+    window.addEventListener('resize', updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  /* ----------------------------------------------------------------------
+     Scroll reveal: [data-motion] rises into place once, when it enters view
+     ---------------------------------------------------------------------- */
+  var motionEls = Array.prototype.slice.call(document.querySelectorAll('[data-motion]'));
+
+  if (motionEls.length && motionOk && 'IntersectionObserver' in window) {
+    try {
+      var revealObserver = new IntersectionObserver(
+        function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-inview');
+            observer.unobserve(entry.target);
+          });
+        },
+        { rootMargin: '0px 0px -6% 0px', threshold: 0.05 }
+      );
+
+      motionEls.forEach(function (el) {
+        revealObserver.observe(el);
+      });
+
+      // Safety net: anything at or above the fold is never left hidden.
+      window.setTimeout(function () {
+        var fold = window.innerHeight + 80;
+        motionEls.forEach(function (el) {
+          if (el.getBoundingClientRect().top < fold) el.classList.add('is-inview');
+        });
+      }, 1600);
+    } catch (e) {
+      root.classList.remove('motion-ok');
+      motionEls.forEach(function (el) {
+        el.classList.add('is-inview');
+      });
+    }
+  } else {
+    motionEls.forEach(function (el) {
+      el.classList.add('is-inview');
+    });
+  }
+
+  /* ----------------------------------------------------------------------
+     Custom cursor: fine pointers only, and only when motion is allowed
+     ---------------------------------------------------------------------- */
+  function initCursor() {
+    if (!motionOk) return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+    var dot = document.createElement('div');
+    dot.className = 'cursor-dot';
+    dot.setAttribute('aria-hidden', 'true');
+
+    var ring = document.createElement('div');
+    ring.className = 'cursor-ring';
+    ring.setAttribute('aria-hidden', 'true');
+    ring.innerHTML = '<span class="cursor-ring-inner"></span><span class="cursor-label"></span>';
+
+    document.body.appendChild(dot);
+    document.body.appendChild(ring);
+    root.classList.add('has-cursor');
+
+    var label = ring.querySelector('.cursor-label');
+    var targetX = -100;
+    var targetY = -100;
+    var currentX = -100;
+    var currentY = -100;
+    var raf = 0;
+    var shown = false;
+
+    function place() {
+      ring.style.transform = 'translate3d(' + currentX + 'px,' + currentY + 'px,0)';
+    }
+
+    function render() {
+      raf = 0;
+      var dx = targetX - currentX;
+      var dy = targetY - currentY;
+      currentX += dx * 0.18;
+      currentY += dy * 0.18;
+      if (Math.abs(dx) > 0.15 || Math.abs(dy) > 0.15) {
+        place();
+        raf = window.requestAnimationFrame(render);
+      } else {
+        currentX = targetX;
+        currentY = targetY;
+        place();
+      }
+    }
+
+    function show() {
+      if (shown) return;
+      shown = true;
+      dot.classList.add('is-visible');
+      ring.classList.add('is-visible');
+    }
+
+    function hide() {
+      shown = false;
+      dot.classList.remove('is-visible');
+      ring.classList.remove('is-visible');
+    }
+
+    function setState(target) {
+      var el = target && target.closest ? target : null;
+      var view = el && el.closest('[data-cursor-label]');
+      var link = el && el.closest('a[href], button, [role="button"]');
+
+      ring.classList.toggle('is-view', !!view);
+      ring.classList.toggle('is-link', !!link && !view);
+      dot.classList.toggle('is-view', !!view);
+      label.textContent = view ? view.getAttribute('data-cursor-label') || 'View' : '';
+    }
+
+    document.addEventListener(
+      'pointermove',
+      function (event) {
+        if (event.pointerType === 'touch') return;
+        targetX = event.clientX;
+        targetY = event.clientY;
+        dot.style.transform = 'translate3d(' + targetX + 'px,' + targetY + 'px,0)';
+        if (!shown) {
+          currentX = targetX;
+          currentY = targetY;
+          place();
+          show();
+        }
+        setState(event.target);
+        if (!raf) raf = window.requestAnimationFrame(render);
+      },
+      { passive: true }
+    );
+
+    // Scrolling moves a new element under a still pointer; keep the state honest.
+    window.addEventListener(
+      'scroll',
+      function () {
+        if (!shown) return;
+        var under = document.elementFromPoint(targetX, targetY);
+        if (under && under !== document.documentElement && under !== document.body) setState(under);
+      },
+      { passive: true }
+    );
+
+    document.documentElement.addEventListener('pointerleave', hide);
+    window.addEventListener('blur', hide);
+  }
+
+  initCursor();
 })();

@@ -43,6 +43,8 @@
   --font: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter",
     "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --serif: ui-serif, "New York", "Iowan Old Style", "Palatino Linotype", Palatino,
+    Georgia, serif;
 }
 
 :root[data-theme="dark"] {
@@ -280,6 +282,21 @@ button {
 .section-head h2 {
   font-size: clamp(1.9rem, 4.2vw, 2.9rem);
   margin-bottom: 14px;
+}
+
+.section-index {
+  margin-right: 0.5em;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.4em;
+  font-weight: 500;
+  letter-spacing: 0;
+  vertical-align: 0.72em;
+}
+
+.contact-card .section-index {
+  font-size: 0.34em;
+  vertical-align: 0.9em;
 }
 
 .section-head p {
@@ -701,6 +718,48 @@ button {
   font-weight: 680;
   letter-spacing: -0.052em;
   line-height: 0.97;
+}
+
+.hero-serif {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: -0.03em;
+}
+
+.hero-scroll {
+  position: absolute;
+  right: clamp(20px, 5vw, 40px);
+  bottom: 26px;
+  z-index: 1;
+  display: none;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: color 0.2s var(--ease);
+}
+
+.hero-scroll i {
+  display: block;
+  width: 1px;
+  height: 28px;
+  background: linear-gradient(var(--border-strong), transparent);
+}
+
+@media (hover: hover) {
+  .hero-scroll:hover {
+    color: var(--text);
+  }
+}
+
+@media (min-width: 1080px) and (min-height: 720px) {
+  .hero-scroll {
+    display: inline-flex;
+  }
 }
 
 .hero-role {
@@ -1729,6 +1788,203 @@ button {
 }
 
 /* --------------------------------------------------------------------------
+   13b. Motion, cursor and scroll progress
+   The .motion-ok class is set before first paint only when IntersectionObserver
+   is available and the visitor has not asked for reduced motion. Without it
+   every element renders in its final state — content is never hidden.
+   -------------------------------------------------------------------------- */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 90;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    translate: 0 20px;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+@keyframes hero-glow {
+  from {
+    transform: translateX(-52%) scale(1);
+  }
+  to {
+    transform: translateX(-48%) scale(1.07);
+  }
+}
+
+.motion-ok .hero .availability,
+.motion-ok .hero h1,
+.motion-ok .hero-role,
+.motion-ok .hero-pitch,
+.motion-ok .hero-actions,
+.motion-ok .hero-stats {
+  animation: hero-rise 0.55s var(--ease) both;
+}
+
+.motion-ok .hero h1 {
+  animation-delay: 50ms;
+}
+
+.motion-ok .hero-role {
+  animation-delay: 100ms;
+}
+
+.motion-ok .hero-pitch {
+  animation-delay: 150ms;
+}
+
+.motion-ok .hero-actions {
+  animation-delay: 200ms;
+}
+
+.motion-ok .hero-stats {
+  animation-delay: 240ms;
+}
+
+.motion-ok .hero::before {
+  animation: hero-glow 16s ease-in-out infinite alternate;
+}
+
+/* Scroll reveal: uses the independent `translate` property so it never
+   fights a component's own hover `transform`. */
+.motion-ok [data-motion] {
+  opacity: 0;
+  translate: 0 18px;
+  transition: opacity 0.55s var(--ease) var(--motion-delay, 0ms),
+    translate 0.55s var(--ease) var(--motion-delay, 0ms);
+}
+
+.motion-ok [data-motion].is-inview {
+  opacity: 1;
+  translate: none;
+}
+
+.motion-ok .project-grid > [data-motion]:nth-child(2),
+.motion-ok .timeline > [data-motion]:nth-child(2) {
+  --motion-delay: 70ms;
+}
+
+.motion-ok .project-grid > [data-motion]:nth-child(3) {
+  --motion-delay: 140ms;
+}
+
+.motion-ok .about-summary > [data-motion]:nth-child(2),
+.motion-ok .oss-list > [data-motion]:nth-child(2) {
+  --motion-delay: 60ms;
+}
+
+.motion-ok .about-summary > [data-motion]:nth-child(3),
+.motion-ok .oss-list > [data-motion]:nth-child(3) {
+  --motion-delay: 120ms;
+}
+
+.motion-ok .oss-list > [data-motion]:nth-child(4) {
+  --motion-delay: 180ms;
+}
+
+.motion-ok .oss-list > [data-motion]:nth-child(n + 5) {
+  --motion-delay: 240ms;
+}
+
+/* Custom cursor — injected by site.js on fine pointers with motion allowed. */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 300;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s var(--ease);
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.cursor-dot.is-view {
+  opacity: 0;
+}
+
+.cursor-ring {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+}
+
+.cursor-ring-inner {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  transition: transform 0.28s var(--ease), background-color 0.28s var(--ease),
+    border-color 0.28s var(--ease);
+}
+
+.cursor-label {
+  position: relative;
+  opacity: 0;
+  color: var(--btn-fg);
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: opacity 0.18s var(--ease);
+}
+
+.cursor-dot.is-visible,
+.cursor-ring.is-visible {
+  opacity: 1;
+}
+
+.cursor-ring.is-link .cursor-ring-inner {
+  transform: scale(1.55);
+  border-color: transparent;
+  background-color: var(--accent-soft);
+}
+
+.cursor-ring.is-view .cursor-ring-inner {
+  transform: scale(2.2);
+  border-color: transparent;
+  background-color: var(--btn-bg);
+}
+
+.cursor-ring.is-view .cursor-label {
+  opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
    14. Reduced motion
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
@@ -1743,6 +1999,16 @@ button {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  html.has-cursor,
+  html.has-cursor * {
+    cursor: auto !important;
+  }
+
+  .cursor-dot,
+  .cursor-ring {
+    display: none;
   }
 }
 
